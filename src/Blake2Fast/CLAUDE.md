@@ -11,7 +11,7 @@ Blake2Fast is a high-performance implementation of BLAKE2 and BLAKE3 cryptograph
 - SIMD-accelerated implementations (SSE2 through AVX-512)
 - Memory-efficient API using `Span<byte>` throughout
 
-The library focuses on high speed and low memory usage while supporting multiple .NET frameworks from .NET 4.6 through .NET 9.0.
+The library focuses on high speed and low memory usage while targeting .NET 11 (`net11.0`) only.
 
 ## Build Commands
 

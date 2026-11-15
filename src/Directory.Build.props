@@ -10,7 +10,6 @@
 		<Nullable>annotations</Nullable>
 		<Nullable Condition="$(DefineConstants.Contains('BUILTIN_NULLABLE'))">enable</Nullable>
 		<SignAssembly>true</SignAssembly>
-		<PolySharpIncludeRuntimeSupportedAttributes>true</PolySharpIncludeRuntimeSupportedAttributes>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)'!='Debug'">
@@ -25,12 +24,8 @@
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
 
-	<ItemGroup>
-		<PackageReference Include="PolySharp" Version="1.14.1" PrivateAssets="all" />
-	</ItemGroup>
-
 	<ItemGroup Condition="'$(Configuration)'=='Dist' or '$(Configuration)'=='Coverage'">
-		<PackageReference Include="SauceControl.InheritDoc" Version="2.0.1" PrivateAssets="all" />
+		<PackageReference Include="SauceControl.InheritDoc" Version="2.0.2" PrivateAssets="all" />
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(Configuration)'!='Dist'">

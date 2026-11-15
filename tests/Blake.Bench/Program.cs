@@ -146,7 +146,6 @@ public class BlakeBench
 	 *
 	 */
 	//[Benchmark(Description = "Blake2bRFC"), BenchmarkCategory("Blake2b")]
-	[ArgumentsSource(nameof(Data))]
 	public byte[] GetHashBlake2bRfc(byte[] data)
 	{
 		return Blake2Rfc.Blake2b.ComputeHash(BenchConfig.HashBytes, BenchConfig.Key, data);
@@ -242,7 +241,6 @@ public class BlakeBench
 	 *
 	 */
 	//[Benchmark(Description = "Blake2sRFC"), BenchmarkCategory("Blake2s")]
-	[ArgumentsSource(nameof(Data))]
 	public byte[] GetHashBlake2sRfc(byte[] data)
 	{
 		return Blake2Rfc.Blake2s.ComputeHash(BenchConfig.HashBytes, BenchConfig.Key, data);
@@ -285,7 +283,6 @@ public class BlakeBench
 	 *
 	 */
 	//[Benchmark(Description = "Blake3Ref"), BenchmarkCategory("Blake3")]
-	[ArgumentsSource(nameof(Data))]
 	public byte[] GetHashBlake3Ref(byte[] data)
 	{
 		return Blake3Ref.Hash(BenchConfig.HashBytes, data, BenchConfig.Key, default);

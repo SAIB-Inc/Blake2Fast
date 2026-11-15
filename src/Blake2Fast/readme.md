@@ -11,22 +11,22 @@ Usage
 
 ### One-Shot Hashing
 
-The simplest way to calculate a hash is the one-shot `ComputeHash` method.
+The simplest way to calculate a hash is the one-shot `HashData` method.
 
 ```C#
-var hash = Blake2b.ComputeHash(data);
+var hash = Blake2b.HashData(data);
 ```
 
 BLAKE2 supports variable digest lengths from 1 to 32 bytes for BLAKE2s or 1 to 64 bytes for BLAKE2b.
 
 ```C#
-var hash = Blake2b.ComputeHash(42, data);
+var hash = Blake2b.HashData(42, data);
 ```
 
 BLAKE2 also natively supports keyed hashing.
 
 ```C#
-var hash = Blake2b.ComputeHash(key, data);
+var hash = Blake2b.HashData(key, data);
 ```
 
 ### Incremental Hashing
@@ -34,7 +34,7 @@ var hash = Blake2b.ComputeHash(key, data);
 BLAKE2 hashes can be incrementally updated if you do not have the data available all at once.
 
 ```C#
-async Task<byte[]> ComputeHashAsync(Stream data)
+async Task<byte[]> HashDataAsync(Stream data)
 {
     var hasher = Blake2b.CreateIncrementalHasher();
     var buffer = ArrayPool<byte>.Shared.Rent(4096);
@@ -82,8 +82,8 @@ This is especially useful when performing an iterative hash, as might be used in
 byte[] DeriveBytes(string password, ReadOnlySpan<byte> salt)
 {
     // Create key from password, then hash the salt using the key
-    var pwkey = Blake2b.ComputeHash(Encoding.UTF8.GetBytes(password));
-    var hbuff = Blake2b.ComputeHash(pwkey, salt);
+    var pwkey = Blake2b.HashData(Encoding.UTF8.GetBytes(password));
+    var hbuff = Blake2b.HashData(pwkey, salt);
 
     // Hash the hash lots of times, re-using the same buffer
     for (int i = 0; i < 999_999; i++)

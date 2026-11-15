@@ -3,12 +3,12 @@
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
 		<PlatformTarget>AnyCPU</PlatformTarget>
-		<TargetFrameworks>net8.0;net6.0;net472;</TargetFrameworks>
+		<TargetFrameworks>net11.0</TargetFrameworks>
 		<NoWarn>$(NoWarn);NU1701</NoWarn> <!-- blake2s-net has netfx target only -->
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="BenchmarkDotNet" Version="0.13.12" />
+		<PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
 		<PackageReference Include="ByteTerrace.Maths.Cryptography.Blake2" Version="0.0.6" />
 		<PackageReference Include="Isopoh.Cryptography.Blake2b" Version="2.0.0" />
 		<PackageReference Include="Konscious.Security.Cryptography.Blake2" Version="1.1.0" />

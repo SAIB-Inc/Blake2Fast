@@ -22,7 +22,7 @@ steps:
 - task: UseDotNet@2
   displayName: Ensure 8.0 SDK
   inputs:
-    version: 8.0.x
+    version: 11.0.100
     includePreviewVersions: true
 
 - task: UseDotNet@2
