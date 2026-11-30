@@ -2,7 +2,7 @@ root = true
 
 [*]
 charset = utf-8
-end_of_line = crlf
+end_of_line = lf
 indent_style = tab
 indent_size = 4
 
@@ -14,9 +14,6 @@ indent_size = 2
 file_header_template = Copyright © Clinton Ingram and Contributors.  Licensed under the MIT License.
 
 csharp_style_namespace_declarations = file_scoped:suggestion
-
-dotnet_diagnostic.CS8500.severity = silent
-dotnet_diagnostic.CS1573.severity = silent ; https://github.com/dotnet/roslyn/issues/40325
 
 dotnet_naming_rule.private_non_field_members_should_be_camel_case.severity = suggestion
 dotnet_naming_rule.private_non_field_members_should_be_camel_case.symbols = private_non_field_members

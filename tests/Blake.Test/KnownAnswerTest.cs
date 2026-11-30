@@ -187,4 +187,16 @@ public class KnownAnswerTest
 	{
 		Assert.Throws<NotSupportedException>(() => Blake2b.CreateIncrementalHasher().Update(KatEntry2.Values));
 	}
+
+	[Fact]
+	public void ArgumentExceptionsNameTheCallersParameter()
+	{
+		Assert.Throws<ArgumentOutOfRangeException>("digestLength", () => Blake2b.HashData(0, ReadOnlySpan<byte>.Empty));
+		Assert.Throws<ArgumentOutOfRangeException>("digestLength", () => Blake2s.HashData(33, ReadOnlySpan<byte>.Empty));
+		Assert.Throws<ArgumentException>("key", () => Blake2b.HashData(new byte[65], ReadOnlySpan<byte>.Empty));
+		Assert.Throws<ArgumentException>("key", () => Blake2s.HashData(new byte[33], ReadOnlySpan<byte>.Empty));
+		Assert.Throws<ArgumentException>("output", () => Blake2b.CreateIncrementalHasher().Finish(new byte[63]));
+		Assert.Throws<ArgumentException>("output", () => Blake2s.CreateIncrementalHasher().Finish(new byte[31]));
+		Assert.Throws<ArgumentException>("output", () => Blake3.CreateIncrementalHasher().Finish(Span<byte>.Empty));
+	}
 }

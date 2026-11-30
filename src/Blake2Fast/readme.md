@@ -2,6 +2,7 @@ Blake2Fast
 ==========
 
 SAIB.Blake2Fast is SAIB's fork of [saucecontrol/Blake2Fast](https://github.com/saucecontrol/Blake2Fast) by Clinton Ingram, licensed under the MIT licence.
+Version 4 renames the assembly to `SAIB.Blake2Fast` and targets .NET 11 only.  See [Upgrading from 3.x](https://github.com/SAIB-Inc/Blake2Fast#upgrading-from-3x).
 
 These [RFC 7693](https://tools.ietf.org/html/rfc7693)-compliant BLAKE2 implementations have been tuned for high speed and low memory usage.  `Span<byte>` is used throughout for lower memory overhead compared to `byte[]` based APIs.
 

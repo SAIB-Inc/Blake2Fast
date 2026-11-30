@@ -46,14 +46,14 @@ public class RfcSelfTest
 		var inc = Blake2b.CreateIncrementalHasher(blake2bCheck.Length);
 
 		foreach (int diglen in new[] { 20, 32, 48, 64 })
-		foreach (int msglen in new[] { 0, 3, 128, 129, 255, 1024 })
-		{
-			var msg = getTestSequence(msglen);
-			var key = getTestSequence(diglen);
+			foreach (int msglen in new[] { 0, 3, 128, 129, 255, 1024 })
+			{
+				var msg = getTestSequence(msglen);
+				var key = getTestSequence(diglen);
 
-			inc.Update(Blake2b.HashData(diglen, msg));
-			inc.Update(Blake2b.HashData(diglen, key, msg));
-		}
+				inc.Update(Blake2b.HashData(diglen, msg));
+				inc.Update(Blake2b.HashData(diglen, key, msg));
+			}
 
 		return inc.Finish();
 	}
@@ -63,14 +63,14 @@ public class RfcSelfTest
 		var inc = Blake2s.CreateIncrementalHasher(blake2sCheck.Length);
 
 		foreach (int diglen in new[] { 16, 20, 28, 32 })
-		foreach (int msglen in new[] { 0, 3, 64, 65, 255, 1024 })
-		{
-			var msg = getTestSequence(msglen);
-			var key = getTestSequence(diglen);
+			foreach (int msglen in new[] { 0, 3, 64, 65, 255, 1024 })
+			{
+				var msg = getTestSequence(msglen);
+				var key = getTestSequence(diglen);
 
-			inc.Update(Blake2s.HashData(diglen, msg));
-			inc.Update(Blake2s.HashData(diglen, key, msg));
-		}
+				inc.Update(Blake2s.HashData(diglen, msg));
+				inc.Update(Blake2s.HashData(diglen, key, msg));
+			}
 
 		return inc.Finish();
 	}
@@ -81,19 +81,19 @@ public class RfcSelfTest
 		var inc = Blake2b.CreateIncrementalHasher(blake2bCheck.Length);
 
 		foreach (int diglen in new[] { 20, 32, 48, 64 })
-		foreach (int msglen in new[] { 0, 3, 128, 129, 255, 1024 })
-		{
-			var msg = getTestSequence(msglen);
-			var key = getTestSequence(diglen);
+			foreach (int msglen in new[] { 0, 3, 128, 129, 255, 1024 })
+			{
+				var msg = getTestSequence(msglen);
+				var key = getTestSequence(diglen);
 
-			Blake2b.HashData(diglen, msg, buff);
-			inc.Update(buff[..diglen]);
+				Blake2b.HashData(diglen, msg, buff);
+				inc.Update(buff[..diglen]);
 
-			Blake2b.HashData(diglen, key, msg, buff);
-			inc.Update(buff[..diglen]);
-		}
+				Blake2b.HashData(diglen, key, msg, buff);
+				inc.Update(buff[..diglen]);
+			}
 
-		return inc.TryFinish(buff, out int len) ? buff[..len].ToArray() : [ ];
+		return inc.TryFinish(buff, out int len) ? buff[..len].ToArray() : [];
 	}
 
 	private static byte[] blake2sNoAllocSelfTest()
@@ -102,19 +102,19 @@ public class RfcSelfTest
 		var inc = Blake2s.CreateIncrementalHasher(blake2sCheck.Length);
 
 		foreach (int diglen in new[] { 16, 20, 28, 32 })
-		foreach (int msglen in new[] { 0, 3, 64, 65, 255, 1024 })
-		{
-			var msg = getTestSequence(msglen);
-			var key = getTestSequence(diglen);
+			foreach (int msglen in new[] { 0, 3, 64, 65, 255, 1024 })
+			{
+				var msg = getTestSequence(msglen);
+				var key = getTestSequence(diglen);
 
-			Blake2s.HashData(diglen, msg, buff);
-			inc.Update(buff[..diglen]);
+				Blake2s.HashData(diglen, msg, buff);
+				inc.Update(buff[..diglen]);
 
-			Blake2s.HashData(diglen, key, msg, buff);
-			inc.Update(buff[..diglen]);
-		}
+				Blake2s.HashData(diglen, key, msg, buff);
+				inc.Update(buff[..diglen]);
+			}
 
-		return inc.TryFinish(buff, out int len) ? buff[..len].ToArray() : [ ];
+		return inc.TryFinish(buff, out int len) ? buff[..len].ToArray() : [];
 	}
 
 	private static byte[] blake2bHmacSelfTest()
@@ -135,7 +135,7 @@ public class RfcSelfTest
 			}
 		}
 
-		inc.TransformFinalBlock([ ], 0, 0);
+		inc.TransformFinalBlock([], 0, 0);
 		var hash = inc.Hash;
 
 		return hash!;
@@ -159,7 +159,7 @@ public class RfcSelfTest
 			}
 		}
 
-		inc.TransformFinalBlock([ ], 0, 0);
+		inc.TransformFinalBlock([], 0, 0);
 		var hash = inc.Hash;
 
 		return hash;

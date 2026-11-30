@@ -1,29 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<VersionPrefix>4.0.0</VersionPrefix>
+		<VersionPrefix>4.0.1</VersionPrefix>
 		<TargetFrameworks>net11.0</TargetFrameworks>
 		<PackageId>SAIB.Blake2Fast</PackageId>
 		<Description>High-performance BLAKE2 and BLAKE3 cryptographic hash functions for .NET</Description>
-		<PackageReadmeFile>readme.md</PackageReadmeFile>
-		<RepositoryUrl>https://github.com/SAIB-Inc/Blake2Fast</RepositoryUrl>
-		<PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
-		<PackageReleaseNotes>See $(RepositoryUrl)/releases for release-specific notes.</PackageReleaseNotes>
 		<PackageTags>blake2;blake3;hash;crypto;cryptography;hmac</PackageTags>
-		<!-- Explicitly remove the package icon to override inherited properties -->
-		<PackageIcon></PackageIcon>
-		<Owners>SAIB</Owners>
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<DefineConstants>$(DefineConstants);BLAKE_PUBLIC;BLAKE_CRYPTOGRAPHY</DefineConstants>
-		<DefineConstants Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'netstandard2.1'))">$(DefineConstants);BUILTIN_SPAN</DefineConstants>
-		<DefineConstants Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'netcoreapp3.0'))">$(DefineConstants);HWINTRINSICS</DefineConstants>
+		<DefineConstants>$(DefineConstants);BLAKE_PUBLIC;BLAKE_CRYPTOGRAPHY;BUILTIN_SPAN;HWINTRINSICS</DefineConstants>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- Common.props already includes the readme for Dist/Coverage. -->
-		<None Include="readme.md" Pack="true" PackagePath="\" Condition="'$(Configuration)'!='Dist' And '$(Configuration)'!='Coverage'" />
+		<None Include="readme.md" Pack="true" PackagePath="\" />
 		<None Include="$(RepositoryRoot)license" Pack="true" PackagePath="/" />
 	</ItemGroup>
 

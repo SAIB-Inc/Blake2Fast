@@ -52,10 +52,11 @@ internal sealed class BlakeHmac : HMAC
 	{
 		var key = new ReadOnlySpan<byte>(KeyValue);
 
-		return alg switch {
+		return alg switch
+		{
 			Algorithm.Blake2b => Blake2b.CreateIncrementalHasher(HashSizeValue / 8, key),
 			Algorithm.Blake2s => Blake2s.CreateIncrementalHasher(HashSizeValue / 8, key),
-			Algorithm.Blake3  => Blake3.CreateIncrementalHasher(key),
+			Algorithm.Blake3 => Blake3.CreateIncrementalHasher(key),
 			_ => throw new NotImplementedException()
 		};
 	}

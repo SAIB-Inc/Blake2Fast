@@ -9,5 +9,5 @@ namespace Blake2Fast.Implementation;
 ///   Contains BLAKE2 hash state implementation structs.  Use the <c>CreateIncrementalHasher</c> factory methods
 ///   to create and initialize the state structs.  The state structs will not be usable if created directly.
 /// </summary>
-[CompilerGenerated] internal class NamespaceDoc { }
+[CompilerGenerated] internal sealed class NamespaceDoc { }
 #endif

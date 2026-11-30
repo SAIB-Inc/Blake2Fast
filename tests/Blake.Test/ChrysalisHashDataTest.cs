@@ -155,7 +155,7 @@ public class ChrysalisHashDataTest(ITestOutputHelper output)
 
 	private static uint bech32Step(uint checksum)
 	{
-		ReadOnlySpan<uint> generators = [ 0x3b6a57b2u, 0x26508e6du, 0x1ea119fau, 0x3d4233ddu, 0x2a1462b3u ];
+		ReadOnlySpan<uint> generators = [0x3b6a57b2u, 0x26508e6du, 0x1ea119fau, 0x3d4233ddu, 0x2a1462b3u];
 		uint top = checksum >> 25;
 		uint next = (checksum & 0x1ffffffu) << 5;
 		for (int i = 0; i < generators.Length; i++)
