@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Intrinsics.X86;
 using Xunit;
-using Xunit.Abstractions;
 using Blake2Fast;
 
 namespace BlakeTest;
