@@ -120,7 +120,6 @@ class Program
 		Console.WriteLine(bench.GetHashBlake2sRfc(BenchConfig.Data.Last()).ToHexString());
 		Console.WriteLine(bench.GetHashBlake2sFast(BenchConfig.Data.Last()).ToHexString());
 
-		Console.WriteLine(bench.GetHash2snet(BenchConfig.Data.Last()).ToHexString());
 		Console.WriteLine(bench.GetHashByteTerrace2s(BenchConfig.Data.Last()).ToHexString());
 
 #if !NUGETBENCH
@@ -255,17 +254,6 @@ public class BlakeBench
 #else
 		return Blake2Fast.Blake2s.HashData(BenchConfig.HashBytes, BenchConfig.Key, data);
 #endif
-	}
-
-	[Benchmark(Description = "Blake2s-net"), BenchmarkCategory("Blake2s")]
-	[ArgumentsSource(nameof(Data))]
-	public byte[] GetHash2snet(byte[] data)
-	{
-		var cfg = new Blake2s.Blake2sConfig() {
-			OutputSizeInBytes = BenchConfig.HashBytes,
-			Key = BenchConfig.Key
-		};
-		return Blake2s.Blake2S.ComputeHash(data, cfg);
 	}
 
 	[Benchmark(Description = "ByteTerrace"), BenchmarkCategory("Blake2s")]
