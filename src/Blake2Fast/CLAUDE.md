@@ -16,36 +16,31 @@ The library focuses on high speed and low memory usage while targeting .NET 11 (
 ## Build Commands
 
 ```bash
-# Standard build
+# Release build
 dotnet build src/Blake2Fast -c Release
 
-# Distribution build with versioning
-dotnet build src/Blake2Fast -c Dist --version-suffix [version]
+# Regenerate the T4 outputs
+bash eng/regen.sh
 
-# Create NuGet package
-dotnet build src/Blake2Fast -c Dist
-# Package will be output to /out/nuget/
+# Every CI check
+bash eng/ci.sh
 ```
 
 ## Test Commands
 
 ```bash
 # Run all tests
-dotnet test tests/Blake.Test
+dotnet test --project tests/Blake.Test -c Release
 
-# Run tests with coverage
-dotnet test tests/Blake.Test -c Coverage
-
-# Run tests with specific SIMD restrictions
-dotnet test tests/Blake.Test -f net6.0 -e DOTNET_EnableAVX=0      # No AVX
-dotnet test tests/Blake.Test -f net6.0 -e DOTNET_EnableHWIntrinsic=0  # No SIMD
+# bash eng/ci.sh runs every CI check, the tests in all four SIMD modes included
+# (default, AVX-512 off, AVX2 off, hardware intrinsics off)
 ```
 
 ## Benchmark Commands
 
 ```bash
 # Run performance benchmarks
-dotnet run -p tests/Blake.Bench
+dotnet run --project tests/Blake.Bench
 ```
 
 ## Code Architecture
@@ -77,10 +72,7 @@ The project uses T4 templates extensively:
 
 ### Cross-Platform Support
 
-- Multiple target frameworks via conditional compilation
-- `HWINTRINSICS` defined for platforms with hardware intrinsics support
-- `BUILTIN_SPAN` for platforms with built-in Span support
-- Fallback implementations for platforms without specific capabilities
+- `HWINTRINSICS` and `BUILTIN_SPAN` are always defined (.NET 11 only); scalar fallbacks cover CPUs without a given SIMD set
 
 ## Development Guidelines
 

@@ -1,7 +1,9 @@
-[![NuGet](https://buildstats.info/nuget/SauceControl.Blake2Fast)](https://www.nuget.org/packages/SauceControl.Blake2Fast/) [![Build Status](https://dev.azure.com/saucecontrol/Blake2Fast/_apis/build/status/saucecontrol.Blake2Fast?branchName=master)](https://dev.azure.com/saucecontrol/Blake2Fast/_build/latest?definitionId=3&branchName=master) [![Test Results](https://img.shields.io/azure-devops/tests/saucecontrol/Blake2Fast/3?logo=azure-devops)](https://dev.azure.com/saucecontrol/Blake2Fast/_build/latest?definitionId=3&branchName=master) [![Coverage](https://img.shields.io/azure-devops/coverage/saucecontrol/Blake2Fast/3?logo=azure-devops)](https://dev.azure.com/saucecontrol/Blake2Fast/_build/latest?definitionId=3&branchName=master&view=codecoverage-tab) [![CI NuGet](https://img.shields.io/badge/nuget-CI%20builds-4da2db?logo=azure-devops)](https://dev.azure.com/saucecontrol/Blake2Fast/_packaging?_a=feed&feed=blake2fast_ci)
+[![NuGet](https://buildstats.info/nuget/SAIB.Blake2Fast)](https://www.nuget.org/packages/SAIB.Blake2Fast/) [![CI](https://github.com/SAIB-Inc/Blake2Fast/actions/workflows/ci.yml/badge.svg)](https://github.com/SAIB-Inc/Blake2Fast/actions/workflows/ci.yml)
 
 Blake2Fast
 ==========
+
+SAIB.Blake2Fast is SAIB's fork of [saucecontrol/Blake2Fast](https://github.com/saucecontrol/Blake2Fast) by Clinton Ingram, licensed under the MIT licence.
 
 These [RFC 7693](https://tools.ietf.org/html/rfc7693)-compliant BLAKE2 implementations have been tuned for high speed and low memory usage.  `Span<byte>` is used throughout for lower memory overhead compared to `byte[]` based APIs.
 
@@ -11,11 +13,20 @@ On modern .NET, Blake2Fast includes SIMD-accelerated (SSE2 - AVX-512) implementa
 Installation
 ------------
 
-Blake2Fast is available on [NuGet](https://www.nuget.org/packages/SauceControl.Blake2Fast/)
+Blake2Fast is available on [NuGet](https://www.nuget.org/packages/SAIB.Blake2Fast/)
 
 ```
-PM> Install-Package SauceControl.Blake2Fast
+dotnet add package SAIB.Blake2Fast
 ```
+
+Upgrading from 3.x
+------------------
+
+* The assembly is now `SAIB.Blake2Fast.dll`, strong-named with SAIB's own key, public key token `08a0484c0e6064e0`.  Code that references only this package recompiles unchanged.
+* A library built against 3.x asks for `SauceControl.Blake2Fast` and must be rebuilt.
+* With both packages referenced, remove one or use an `extern alias`.
+* Version 4 targets .NET 11 only; 3.0.2 stays available for older frameworks.  The polyfill types `IsExternalInit` and `RequiresLocationAttribute` are no longer in the assembly.
+* 4.0.1 is the first published 4.x release; 4.0.0 was never published.
 
 Usage
 -----
@@ -165,8 +176,6 @@ Job=ShortRun  IterationCount=3  LaunchCount=1  WarmupCount=3
 
 Note that the built-in cryptographic hash algorithms in .NET Core forward to platform-native libraries for their implementations.  On Windows, this means the implementations are provided by [Windows CNG](https://docs.microsoft.com/en-us/windows/desktop/seccng/cng-portal).  Performance may differ on Linux.
 
-On .NET Framework, only scalar (not SIMD) implementations are available for both BLAKE2 algorithms.  The scalar implementations outperform the built-in .NET algorithms in 64-bit applications, but they are slower for large input data on 32-bit.  The SIMD implementations available in .NET Core are faster than the built-in algorithms on either processor architecture.
-
 ### Blake2Fast vs other BLAKE2b implementations available on NuGet
 
 ```
@@ -214,20 +223,16 @@ On .NET Framework, only scalar (not SIMD) implementations are available for both
 |              Method | Data Length |           Mean |         Error |       StdDev |  Gen 0 | Gen 1 | Gen 2 | Allocated |
 |-------------------- |------------:|---------------:|--------------:|-------------:|-------:|------:|------:|----------:|
 | *Blake2Fast.Blake2s |           3 |       106.5 ns |       2.30 ns |      0.13 ns | 0.0076 |     - |     - |      32 B |
-|      Blake2s-net(1) |           3 |       274.4 ns |      39.08 ns |      2.14 ns | 0.1278 |     - |     - |     536 B |
-|      ByteTerrace(2) |           3 |       303.6 ns |       5.69 ns |      0.31 ns | 0.0763 |     - |     - |     320 B |
+|      ByteTerrace(1) |           3 |       303.6 ns |       5.69 ns |      0.31 ns | 0.0763 |     - |     - |     320 B |
 |                     |             |                |               |              |        |       |       |           |
 | *Blake2Fast.Blake2s |        3268 |     3,941.2 ns |     388.64 ns |     21.30 ns | 0.0076 |     - |     - |      32 B |
-|      Blake2s-net(1) |        3268 |     6,044.0 ns |     251.18 ns |     13.77 ns | 0.1221 |     - |     - |     536 B |
-|      ByteTerrace(2) |        3268 |     6,287.7 ns |     715.20 ns |     39.20 ns | 0.0763 |     - |     - |     320 B |
+|      ByteTerrace(1) |        3268 |     6,287.7 ns |     715.20 ns |     39.20 ns | 0.0763 |     - |     - |     320 B |
 |                     |             |                |               |              |        |       |       |           |
 | *Blake2Fast.Blake2s |     3145728 | 3,669,570.7 ns | 308,040.39 ns | 16,884.73 ns |      - |     - |     - |      32 B |
-|      Blake2s-net(1) |     3145728 | 5,549,277.3 ns | 171,690.31 ns |  9,410.93 ns |      - |     - |     - |     536 B |
-|      ByteTerrace(2) |     3145728 | 5,754,080.2 ns |  75,019.78 ns |  4,112.09 ns |      - |     - |     - |     320 B |
+|      ByteTerrace(1) |     3145728 | 5,754,080.2 ns |  75,019.78 ns |  4,112.09 ns |      - |     - |     - |     320 B |
 ```
 
-* (1) `blake2s-net` version 0.1.0.  This is a conversion of the reference Blake2Sharp code to support BLAKE2s.
-* (2) `ByteTerrace.Maths.Cryptography.Blake2` version 0.0.6.
+* (1) `ByteTerrace.Maths.Cryptography.Blake2` version 0.0.6.
 
 You can find more detailed comparisons between Blake2Fast and other .NET BLAKE2 implementations starting [here](https://photosauce.net/blog/post/fast-hashing-with-blake2-part-1-nuget-is-a-minefield).  The short version is that Blake2Fast is the fastest and lowest-memory version of RFC-compliant BLAKE2 available for .NET.
 

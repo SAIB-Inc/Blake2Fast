@@ -105,8 +105,8 @@ unsafe partial struct Blake2bHashState : IBlakeIncremental
 		uint keylen = (uint)key.Length;
 
 		if (!BitConverter.IsLittleEndian) ThrowHelper.NoBigEndian();
-		if (digestLength == 0 || (uint)digestLength > HashBytes) ThrowHelper.DigestInvalidLength(HashBytes);
-		if (keylen > MaxKeyBytes) ThrowHelper.KeyTooLong(MaxKeyBytes);
+		if (digestLength == 0 || (uint)digestLength > HashBytes) ThrowHelper.DigestInvalidLength(HashBytes, nameof(digestLength));
+		if (keylen > MaxKeyBytes) ThrowHelper.KeyTooLong(MaxKeyBytes, nameof(key));
 
 		outlen = (uint)digestLength;
 
@@ -179,16 +179,16 @@ unsafe partial struct Blake2bHashState : IBlakeIncremental
 	{
 		ThrowHelper.ThrowIfIsRefOrContainsRefs<T>();
 
-		if (c > BlockBytes - (uint)sizeof(T))
+		if (c > BlockBytes - (uint)Unsafe.SizeOf<T>())
 		{
-			Update(new ReadOnlySpan<byte>(&input, sizeof(T)));
+			Update(MemoryMarshal.AsBytes(new ReadOnlySpan<T>(in input)));
 			return;
 		}
 
 		if (f[0] != 0) ThrowHelper.HashFinalized();
 
 		Unsafe.WriteUnaligned(ref b[c], input);
-		c += (uint)sizeof(T);
+		c += (uint)Unsafe.SizeOf<T>();
 	}
 
 	private void finish(Span<byte> hash)
@@ -221,7 +221,7 @@ unsafe partial struct Blake2bHashState : IBlakeIncremental
 	/// <inheritdoc />
 	public void Finish(Span<byte> output)
 	{
-		if ((uint)output.Length < outlen) ThrowHelper.OutputTooSmall(DigestLength);
+		if ((uint)output.Length < outlen) ThrowHelper.OutputTooSmall(DigestLength, nameof(output));
 
 		finish(output);
 	}

@@ -6,19 +6,4 @@
 		<AssemblyName>$(MSBuildProjectName)</AssemblyName>
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)'=='Coverage'">
-		<CollectCoverage>true</CollectCoverage>
-		<UseSourceLink>true</UseSourceLink>
-		<CoverletOutputFormat>opencover</CoverletOutputFormat>
-		<CoverletOutput>$(RepositoryRoot)out\coverage\opencover$(CoverageFileSuffix).xml</CoverletOutput>
-		<Exclude>[$(AssemblyName)],[*]System.*</Exclude>
-		<VSTestLogger>trx</VSTestLogger>
-		<VSTestResultsDirectory>$(RepositoryRoot)out\testresults\</VSTestResultsDirectory>
-	</PropertyGroup>
-
-	<ItemGroup Condition="'$(Configuration)'=='Coverage'">
-		<PackageReference Include="coverlet.collector" Version="10.1.0" PrivateAssets="all" />
-		<PackageReference Include="coverlet.msbuild" Version="10.1.0" PrivateAssets="all" />
-	</ItemGroup>
-
 </Project>

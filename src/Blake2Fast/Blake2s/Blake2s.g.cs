@@ -58,6 +58,8 @@ static class Blake2s
 	public static void HashData(int digestLength, ReadOnlySpan<byte> source, Span<byte> destination) => HashData(digestLength, default, source, destination);
 
 	/// <inheritdoc cref="HashData(int, ReadOnlySpan{byte}, ReadOnlySpan{byte}, Span{byte})" />
+	/// <param name="key">0 to 32 bytes of input for initializing a keyed hash.</param>
+	/// <param name="source">The message bytes to hash.</param>
 	/// <param name="destination">Destination buffer into which the hash digest is written.  The buffer must have a capacity of at least <see cref="DefaultDigestLength" />(32) bytes.</param>
 	public static void HashData(ReadOnlySpan<byte> key, ReadOnlySpan<byte> source, Span<byte> destination) => HashData(DefaultDigestLength, key, source, destination);
 
@@ -135,28 +137,35 @@ static class Blake2s
 
 	private const string obsoleteMsg = "Use the new HashData method instead.";
 
-#pragma warning disable 1591
+	/// <inheritdoc cref="HashData(ReadOnlySpan{byte})" />
 	[Obsolete(obsoleteMsg)]
 	public static byte[] ComputeHash(ReadOnlySpan<byte> input) => HashData(DefaultDigestLength, default, input);
 
+	/// <inheritdoc cref="HashData(int, ReadOnlySpan{byte})" />
 	[Obsolete(obsoleteMsg)]
 	public static byte[] ComputeHash(int digestLength, ReadOnlySpan<byte> input) => HashData(digestLength, default, input);
 
+	/// <inheritdoc cref="HashData(ReadOnlySpan{byte}, ReadOnlySpan{byte})" />
 	[Obsolete(obsoleteMsg)]
 	public static byte[] ComputeHash(ReadOnlySpan<byte> key, ReadOnlySpan<byte> input) => HashData(DefaultDigestLength, key, input);
 
+	/// <inheritdoc cref="HashData(int, ReadOnlySpan{byte}, ReadOnlySpan{byte})" />
 	[Obsolete(obsoleteMsg)]
 	public static byte[] ComputeHash(int digestLength, ReadOnlySpan<byte> key, ReadOnlySpan<byte> input) => HashData(digestLength, key, input);
 
+	/// <inheritdoc cref="HashData(ReadOnlySpan{byte}, Span{byte})" />
 	[Obsolete(obsoleteMsg)]
 	public static void ComputeAndWriteHash(ReadOnlySpan<byte> input, Span<byte> output) => HashData(DefaultDigestLength, default, input, output);
 
+	/// <inheritdoc cref="HashData(int, ReadOnlySpan{byte}, Span{byte})" />
 	[Obsolete(obsoleteMsg)]
 	public static void ComputeAndWriteHash(int digestLength, ReadOnlySpan<byte> input, Span<byte> output) => HashData(digestLength, default, input, output);
 
+	/// <inheritdoc cref="HashData(ReadOnlySpan{byte}, ReadOnlySpan{byte}, Span{byte})" />
 	[Obsolete(obsoleteMsg)]
 	public static void ComputeAndWriteHash(ReadOnlySpan<byte> key, ReadOnlySpan<byte> input, Span<byte> output) => HashData(DefaultDigestLength, key, input, output);
 
+	/// <inheritdoc cref="HashData(int, ReadOnlySpan{byte}, ReadOnlySpan{byte}, Span{byte})" />
 	[Obsolete(obsoleteMsg)]
 	public static void ComputeAndWriteHash(int digestLength, ReadOnlySpan<byte> key, ReadOnlySpan<byte> input, Span<byte> output) => HashData(digestLength, key, input, output);
 #endif

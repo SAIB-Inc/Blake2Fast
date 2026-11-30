@@ -58,11 +58,11 @@ internal static class ThrowHelper
 
 	public static void NoBigEndian() => throw new PlatformNotSupportedException("Big-endian platforms not supported.");
 
-	public static void DigestInvalidLength(int max) => throw new ArgumentOutOfRangeException("digestLength", $"Value must be between 1 and {max}.");
+	public static void DigestInvalidLength(int max, string paramName) => throw new ArgumentOutOfRangeException(paramName, $"Value must be between 1 and {max}.");
 
-	public static void KeyTooLong(int max) => throw new ArgumentException($"Key must be between 0 and {max} bytes in length.", "key");
+	public static void KeyTooLong(int max, string paramName) => throw new ArgumentException($"Key must be between 0 and {max} bytes in length.", paramName);
 
 	public static void KeyInvalid() => throw new ArgumentException($"If provided, the key must be exactly 32 bytes in length.", "key");
 
-	public static void OutputTooSmall(int min) => throw new ArgumentException($"Output must be at least {min} bytes in length.", "output");
+	public static void OutputTooSmall(int min, string paramName) => throw new ArgumentException($"Output must be at least {min} bytes in length.", paramName);
 }

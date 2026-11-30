@@ -21,14 +21,14 @@ unsafe partial struct Blake3HashState : IBlakeIncremental
 	[Flags]
 	private enum Flags : uint
 	{
-		ChunkStart         = 1u << 0,
-		ChunkEnd           = 1u << 1,
-		Parent             = 1u << 2,
-		Root               = 1u << 3,
-		KeyedHash          = 1u << 4,
-		DeriveKeyContext   = 1u << 5,
-		DeriveKeyMaterial  = 1u << 6,
-		StateFlags         = 0b_111u
+		ChunkStart = 1u << 0,
+		ChunkEnd = 1u << 1,
+		Parent = 1u << 2,
+		Root = 1u << 3,
+		KeyedHash = 1u << 4,
+		DeriveKeyContext = 1u << 5,
+		DeriveKeyMaterial = 1u << 6,
+		StateFlags = 0b_111u
 	}
 
 	internal const int WordSize = sizeof(uint);
@@ -40,7 +40,7 @@ unsafe partial struct Blake3HashState : IBlakeIncremental
 	internal const int HashBytes = HashWords * WordSize;
 	internal const int KeyBytes = HashBytes;
 
- 	private fixed byte b[BlockBytes];
+	private fixed byte b[BlockBytes];
 	private fixed uint k[HashWords];
 	private fixed uint h[HashWords];
 	private ulong t;
@@ -84,9 +84,9 @@ unsafe partial struct Blake3HashState : IBlakeIncremental
 			uint* m = (uint*)pin;
 #if HWINTRINSICS
 #if NET8_0_OR_GREATER
-				if (Avx512F.VL.IsSupported)
-					mixAvx512(sh, m, pout, trunc);
-				else
+			if (Avx512F.VL.IsSupported)
+				mixAvx512(sh, m, pout, trunc);
+			else
 #endif
 				if (Ssse3.IsSupported)
 					mixSsse3(sh, m, pout, trunc);
@@ -224,16 +224,16 @@ unsafe partial struct Blake3HashState : IBlakeIncremental
 	{
 		ThrowHelper.ThrowIfIsRefOrContainsRefs<T>();
 
-		if ((int)bc > BlockBytes - sizeof(T))
+		if ((int)bc > BlockBytes - Unsafe.SizeOf<T>())
 		{
-			Update(new ReadOnlySpan<byte>(&input, sizeof(T)));
+			Update(MemoryMarshal.AsBytes(new ReadOnlySpan<T>(in input)));
 			return;
 		}
 
 		if ((f & (uint)Flags.Root) != 0) ThrowHelper.HashFinalized();
 
 		Unsafe.WriteUnaligned(ref b[bc], input);
-		bc += (uint)sizeof(T);
+		bc += (uint)Unsafe.SizeOf<T>();
 	}
 
 	private void finish(Span<byte> hash)
@@ -294,7 +294,7 @@ unsafe partial struct Blake3HashState : IBlakeIncremental
 	/// <inheritdoc />
 	public void Finish(Span<byte> output)
 	{
-		if (output.IsEmpty) ThrowHelper.OutputTooSmall(1);
+		if (output.IsEmpty) ThrowHelper.OutputTooSmall(1, nameof(output));
 
 		finish(output);
 	}

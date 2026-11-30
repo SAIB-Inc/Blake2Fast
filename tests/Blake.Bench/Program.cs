@@ -20,7 +20,7 @@ static class Paths
 static class BenchConfig
 {
 	public const int HashBytes = 5;
-	public static readonly byte[] Key = [ ];
+	public static readonly byte[] Key = [];
 	//public static readonly byte[] Key = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"u8.ToArray();
 
 	public static readonly List<byte[]> Data = [
@@ -72,13 +72,13 @@ class Program
 				singleRun();
 				break;
 			case ConsoleKey.D1:
-				BenchmarkRunner.Run<BlakeBench>(new DefaultCustomConfig().AddFilter(new AllCategoriesFilter([ "OtherHash" ])));
+				BenchmarkRunner.Run<BlakeBench>(new DefaultCustomConfig().AddFilter(new AllCategoriesFilter(["OtherHash"])));
 				break;
 			case ConsoleKey.D2:
-				BenchmarkRunner.Run<BlakeBench>(new DefaultCustomConfig().AddFilter(new AllCategoriesFilter([ "Blake2b" ])));
+				BenchmarkRunner.Run<BlakeBench>(new DefaultCustomConfig().AddFilter(new AllCategoriesFilter(["Blake2b"])));
 				break;
 			case ConsoleKey.D3:
-				BenchmarkRunner.Run<BlakeBench>(new DefaultCustomConfig().AddFilter(new AllCategoriesFilter([ "Blake2s" ])));
+				BenchmarkRunner.Run<BlakeBench>(new DefaultCustomConfig().AddFilter(new AllCategoriesFilter(["Blake2s"])));
 				break;
 			case ConsoleKey.D4:
 				BenchmarkRunner.Run<BlakeBench>(new DefaultCustomConfig().AddFilter(new AllCategoriesFilter(["Blake3"])));
@@ -87,7 +87,7 @@ class Program
 				BenchmarkRunner.Run<BlakeBench>(new MultipleVersionConfig().AddFilter(new AllCategoriesFilter(["JitTest"])));
 				break;
 			case ConsoleKey.D6:
-				BenchmarkRunner.Run<BlakeBench>(new MultipleJitConfig().AddFilter(new AllCategoriesFilter([ "JitTest" ])));
+				BenchmarkRunner.Run<BlakeBench>(new MultipleJitConfig().AddFilter(new AllCategoriesFilter(["JitTest"])));
 				break;
 			default:
 				Console.WriteLine("Unrecognized command.");
@@ -165,7 +165,8 @@ public class BlakeBench
 	[ArgumentsSource(nameof(Data))]
 	public byte[] GetHashBlake2Sharp(byte[] data)
 	{
-		var cfg = new Blake2Sharp.Blake2BConfig() {
+		var cfg = new Blake2Sharp.Blake2BConfig()
+		{
 			OutputSizeInBytes = BenchConfig.HashBytes,
 			Key = BenchConfig.Key
 		};
@@ -184,7 +185,8 @@ public class BlakeBench
 	[ArgumentsSource(nameof(Data))]
 	public byte[] GetHashDHB2(byte[] data)
 	{
-		var cfg = new System.Data.HashFunction.Blake2.Blake2BConfig() {
+		var cfg = new System.Data.HashFunction.Blake2.Blake2BConfig()
+		{
 			HashSizeInBits = BenchConfig.HashBytes * 8,
 			Key = BenchConfig.Key
 		};
@@ -196,7 +198,7 @@ public class BlakeBench
 	[ArgumentsSource(nameof(Data))]
 	public byte[] GetHashKSB2(byte[] data)
 	{
-		using var b2 = new Konscious.Security.Cryptography.HMACBlake2B(BenchConfig.Key, BenchConfig.HashBytes *  8);
+		using var b2 = new Konscious.Security.Cryptography.HMACBlake2B(BenchConfig.Key, BenchConfig.HashBytes * 8);
 		return b2.ComputeHash(data);
 	}
 
@@ -204,7 +206,8 @@ public class BlakeBench
 	[ArgumentsSource(nameof(Data))]
 	public byte[] GetHashICB2(byte[] data)
 	{
-		var cfg = new Isopoh.Cryptography.Blake2b.Blake2BConfig() {
+		var cfg = new Isopoh.Cryptography.Blake2b.Blake2BConfig()
+		{
 			OutputSizeInBytes = BenchConfig.HashBytes,
 			Key = BenchConfig.Key
 		};
@@ -215,7 +218,8 @@ public class BlakeBench
 	[ArgumentsSource(nameof(Data))]
 	public byte[] GetHashBlake2Core(byte[] data)
 	{
-		var cfg = new Blake2Core.Blake2BConfig() {
+		var cfg = new Blake2Core.Blake2BConfig()
+		{
 			OutputSizeInBytes = BenchConfig.HashBytes,
 			Key = BenchConfig.Key
 		};
