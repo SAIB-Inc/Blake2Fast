@@ -8,6 +8,7 @@ SAIB.Blake2Fast is SAIB's fork of [saucecontrol/Blake2Fast](https://github.com/s
 These [RFC 7693](https://tools.ietf.org/html/rfc7693)-compliant BLAKE2 implementations have been tuned for high speed and low memory usage.  `Span<byte>` is used throughout for lower memory overhead compared to `byte[]` based APIs.
 
 On modern .NET, Blake2Fast includes SIMD-accelerated (SSE2 - AVX-512) implementations of both BLAKE2b and BLAKE2s.
+On 64-bit Arm, Blake2Fast uses its scalar path. For the measured one-shot hashes on Google Axion (Neoverse V2) with .NET 11 in December 2026, a Vector128 prototype took about 3.5–4.2× as long for BLAKE2b and about 2–2.5× as long for BLAKE2s and BLAKE3.
 
 
 Installation
